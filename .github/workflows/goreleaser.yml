@@ -1,16 +1,9 @@
 name: goreleaser
 
-on:
-  push:
-    paths-ignore:
-      - README.md
-      - env.sample 
-    branches:
-      - main
-
+on: push
 jobs:
   goreleaser:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v3
@@ -18,10 +11,10 @@ jobs:
           fetch-depth: 0
       - name: Set up Go
         uses: actions/setup-go@v5
-      - name: Bump version and push tag 
+      - name: Bump version and push tag
         uses: charlesthomas/github-action-svu@v1.0.6+2.2.0
         with:
-          pushTag: true 
+          pushTag: true
       - name: Run GoReleaser
         uses: goreleaser/goreleaser-action@v4
         with:
